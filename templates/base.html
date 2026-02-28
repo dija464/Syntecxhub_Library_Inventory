@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Inventory Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">📚 Library Manager</div>
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/add">Add Book</a>
+        <a href="/search">Search</a>
+    </div>
+</div>
+
+<div class="main-container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="page-title">Search Books</h2>
+
+<div class="form-card">
+    <form method="POST">
+        <input type="text" name="keyword" placeholder="Enter title or author">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+{% if results %}
+<div class="table-card">
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for book in results %}
+    <tr>
+        <td>{{ book.book_id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>
+            {% if book.issued %}
+                <span class="status issued">Issued</span>
+            {% else %}
+                <span class="status available">Available</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if not book.issued %}
+                <a class="action-btn issue" href="/issue/{{ book.book_id }}">Issue</a>
+            {% else %}
+                <a class="action-btn return" href="/return/{{ book.book_id }}">Return</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% endif %}
+
+{% endblock %}

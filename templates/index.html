@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="page-title">Dashboard Overview</h2>
+
+<div class="card-container">
+
+    <!-- Total Books Card -->
+    <a href="/list_all_books" class="card-link">
+        <div class="card">
+            <h3>Total Books</h3>
+            <p>{{ total }}</p>
+        </div>
+    </a>
+
+    <!-- Issued Books Card -->
+    <a href="/list_issued_books" class="card-link">
+        <div class="card">
+            <h3>Issued Books</h3>
+            <p>{{ issued }}</p>
+        </div>
+    </a>
+
+</div>
+
+{% endblock %}
